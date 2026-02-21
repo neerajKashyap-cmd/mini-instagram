@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Feed</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <div class="feed-wrapper">
+
+    <div class="top-bar">
+      <h2>Feedly</h2>
+      <a href="/posts/create" class="create-btn">Create</a>
+    </div>
+
+    <% posts.forEach(post => { %>
+      <div class="insta-card">
+
+        <div class="card-header">
+          <div class="avatar"></div>
+          <span class="username"><%= post.user.username %></span>
+        </div>
+
+        <% if(post.image){ %>
+          <img src="/uploads/<%= post.image %>" class="post-image"/>
+        <% } %>
+
+        <div class="card-content">
+          <p><strong><%= post.user.username %></strong> <%= post.content %></p>
+        </div>
+
+        <div class="card-actions">
+          <a href="/posts/delete/<%= post._id %>" class="delete-btn">Delete</a>
+        </div>
+
+      </div>
+    <% }) %>
+
+  </div>
+
+</body>
+</html>

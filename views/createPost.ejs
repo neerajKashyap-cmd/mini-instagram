@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create Post</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <div class="create-wrapper">
+
+    <div class="create-card">
+      <h2>Create Post</h2>
+
+      <form action="/posts/create" method="POST" enctype="multipart/form-data">
+
+        <input type="text" name="title" placeholder="Title" required />
+
+        <textarea name="content" placeholder="Write something..."></textarea>
+
+        <input type="file" name="image" class="file-input" />
+
+        <button type="submit">Post</button>
+
+      </form>
+
+      <a href="/posts/feed" class="back-link">Back to Feed</a>
+
+    </div>
+
+  </div>
+
+</body>
+</html>
